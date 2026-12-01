@@ -34,7 +34,7 @@ jobs:
       # The checkout holds no node_modules, so the SBOM comes from package-lock.json
       # (production dependencies only) and the actions referenced in .github/workflows.
       - name: Generate SBOM (Syft)
-        uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
           path: .
           syft-version: v1.57.0
@@ -55,7 +55,7 @@ jobs:
         id: grype
         # Runs even if the SBOM artifact upload failed, as long as Syft wrote the SBOM.
         if: always() && hashFiles('sbom.cyclonedx.json') != ''
-        uses: anchore/scan-action@27805bf3b4e84b4a5c980df22ed233c00390a439 # v7.4.2
+        uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
         with:
           sbom: sbom.cyclonedx.json
           grype-version: v0.121.2
@@ -98,21 +98,21 @@ jobs:
 
       - name: Upload Grype SARIF
         if: ${{ !cancelled() && env.CAN_UPLOAD == 'true' && hashFiles('grype-results.sarif') != '' }}
-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: grype-results.sarif
           category: grype
 
       - name: Upload Trivy fs SARIF
         if: ${{ !cancelled() && env.CAN_UPLOAD == 'true' && hashFiles('trivy-results.sarif') != '' }}
-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: trivy-results.sarif
           category: trivy-fs
 
       - name: Upload Trivy image SARIF
         if: ${{ !cancelled() && env.CAN_UPLOAD == 'true' && hashFiles('trivy-image-results.sarif') != '' }}
-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: trivy-image-results.sarif
           category: trivy-image
