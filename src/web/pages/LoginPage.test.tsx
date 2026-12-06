@@ -156,11 +156,11 @@ describe('LoginPage register form', () => {
 });
 
 describe('LoginPage layout', () => {
-  it('is a vertically centred card with the W brand mark, in both modes', () => {
+  it('is a vertically centred card with the brand mark image, in both modes', () => {
     for (const mode of ['local', 'oidc'] as const) {
       const html = render(mode, false);
       expect(html).toContain('min-h-dvh items-center justify-center');
-      expect(html).toMatch(/data-slot="brand-mark"[^>]*>W</);
+      expect(html).toMatch(/<img[^>]*alt="Walley"[^>]*data-slot="brand-mark"/);
     }
   });
   it('uses 44px inputs and button', () => {

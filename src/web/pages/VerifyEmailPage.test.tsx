@@ -112,7 +112,7 @@ describe('VerifyEmailView', () => {
     expect(render({ kind: 'missing' })).toContain('This link is incomplete.');
   });
   it('shows no sign-in link while verifying', () => {
-    expect(render({ kind: 'verifying' })).not.toContain('href=');
+    expect(render({ kind: 'verifying' })).not.toMatch(/<a[\s>]/);
   });
   it('renders in Dutch', () => {
     expect(render({ kind: 'form' }, 'nl')).toContain('E-mail bevestigen');
@@ -125,7 +125,7 @@ describe('VerifyEmailView styling', () => {
   it('uses the same centred auth card, brand mark, 44px controls and alert as the login page', () => {
     const html = render({ kind: 'verifying' });
     expect(html).toContain('min-h-dvh items-center justify-center');
-    expect(html).toMatch(/data-slot="brand-mark"[^>]*>W</);
+    expect(html).toMatch(/<img[^>]*alt="Walley"[^>]*data-slot="brand-mark"/);
     expect(html).toMatch(/<button type="submit"[^>]*class="[^"]*h-11/);
     expect(html.indexOf('data-slot="alert"')).toBeLessThan(html.indexOf('type="submit"'));
     expect(render({ kind: 'success' })).toContain('data-variant="success"');

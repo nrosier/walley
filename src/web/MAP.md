@@ -31,7 +31,7 @@
 | `pages/*.messages.ts` | Co-located en/nl catalogues for each page above | |
 | `pages/SettingsPage.messages.ts` | Settings page title, scope label and section headings | |
 | `index.css` | Tailwind theme mapping and dark (default) / light palette variables keyed on `data-theme` | Changing colours |
-| `components/auth/AuthCard.tsx`, `AuthCard.messages.ts` | `AuthCard` (vertically centred card with the "W" brand mark and heading, `main#main`) and the 44px `AUTH_INPUT` / `AUTH_BUTTON` classes, shared by login and verify email | Auth page styling |
+| `components/auth/AuthCard.tsx`, `AuthCard.messages.ts` | `AuthCard` (vertically centred card with the Walley icon image as brand mark and heading, `main#main`) and the 44px `AUTH_INPUT` / `AUTH_BUTTON` classes, shared by login and verify email | Auth page styling |
 | `components/AppShell.tsx` | Skip link (first focusable, targets `main#main`), navbar: title link to `/sync`, three real `<a href>` tab links (clicks go through `navigate`, `aria-current`; wraps to a full-width second row and goes icon-only below 768px, 44px targets via `--control-h`), Refresh, theme toggle, Radix `DropdownMenu` user menu (email trigger, Log out); footer below main (`role=contentinfo`: "Walley v{version} · Copyright · MIT" and an About button opening `AboutDialog`) | Changing navigation or header actions |
 | `components/AboutDialog.tsx` | About dialog on `DialogShell`: name, description, `__APP_VERSION__`, copyright, MIT licence, GitHub link. Controlled with no Trigger: `returnFocusRef` (the footer About button in `AppShell`) gets focus back on close | About content |
 | `components/AppShell.messages.ts` | Shell strings, footer and About strings (`footer.*`, `about.*`) | |

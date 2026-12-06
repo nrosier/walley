@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { cn } from 'cn';
 import { useT } from '@/i18n';
+import walleyIcon from '@/walley-icon.png';
 import { authCardMessages } from './AuthCard.messages';
 
 /** Input class for the auth pages: 44px tall, the stronger input border, the shared focus ring. */
@@ -20,7 +21,7 @@ export interface AuthCardProps {
 
 /**
  * Shared card for the pages outside the app shell (login, verify email): vertically centred on the screen,
- * with a "W" brand mark above the heading.
+ * with the Walley icon as brand mark above the heading.
  */
 export function AuthCard({ title, children, className }: AuthCardProps) {
   const { t } = useT(authCardMessages);
@@ -28,13 +29,14 @@ export function AuthCard({ title, children, className }: AuthCardProps) {
     <main id="main" className="flex min-h-dvh items-center justify-center p-4">
       <div className={cn('w-full max-w-sm space-y-3 rounded-lg border bg-card p-6 shadow-overlay', className)}>
         <div className="flex flex-col items-center gap-2">
-          <span
-            aria-hidden="true"
+          <img
+            src={walleyIcon}
+            alt={t('brandMark')}
+            width={48}
+            height={48}
             data-slot="brand-mark"
-            className="flex size-12 items-center justify-center rounded-xl bg-primary text-2xl font-bold text-primary-foreground"
-          >
-            {t('brandMark')}
-          </span>
+            className="size-12 rounded-xl ring-1 ring-border"
+          />
           <h1 className="text-center text-lg font-semibold">{title}</h1>
         </div>
         {children}

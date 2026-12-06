@@ -1,10 +1,10 @@
 const en = {
-  /** Placeholder brand mark: the first letter of the product name. */
-  brandMark: 'W',
+  /** Alt text of the brand mark image: the product name. */
+  brandMark: 'Walley',
 };
 
 const nl: typeof en = {
-  brandMark: 'W',
+  brandMark: 'Walley',
 };
 
 export const authCardMessages = { en, nl };
