@@ -4,10 +4,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+Nothing yet.
+
+## [0.7.2] - 2026-12-06
+
 ### Security
 
 - The lockfile moves glob to 14.0.7 and minimatch to 11.0.10 (issue 270), which fixes the glob advisories GHSA-qxr8-q827-836c and GHSA-c6wh-w8c3-cv3g and the minimatch advisory GHSA-3924-r96c-gp9w. Both are production dependencies through @fastify/static and ship in the runtime image; there is one copy of each.
 - The runtime image now requires libcrypto3 and libssl3 3.5.10-r0 or higher (the pinned base already ships them), so a later base change cannot go below that floor (issue 270).
+
+### Changed
+
+- The Walley icon replaces the favicon (with an apple-touch-icon for home screens), and the login and verify-email pages show it as the brand mark.
 
 ## [0.7.1] - 2026-11-19
 
