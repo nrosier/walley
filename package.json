@@ -26,7 +26,7 @@
     "seed:test-data": "tsx scripts/seed-test-data.ts"
   },
   "dependencies": {
-    "@actual-app/api": "26.11.0",
+    "@actual-app/api": "26.12.0",
     "@fastify/cookie": "11.1.5",
     "@fastify/static": "11.0.0",
     "better-sqlite3": "13.2.0",
