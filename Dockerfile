@@ -33,6 +33,11 @@ RUN apk add --no-cache 'zlib>=1.4-r0'
 # CVE-2026-88823, CVE-2026-95691 and CVE-2026-95692 fixed in 3.5.9-r1 and later.
 # libssl3 depends on libcrypto3 at the exact same version, so both move together.
 RUN apk add --no-cache 'libcrypto3>=3.5.10-r0' 'libssl3>=3.5.10-r0'
+# The pinned base digest ships busybox, busybox-binsh and ssl_client 1.38.0-r9.
+# Upgrading fixes CVE-2026-38755 (issue 304) and CVE-2026-124747 (issue 284). All
+# three come from the same busybox source package, so they move together. Drop
+# this step once the base digest ships busybox >= 1.38.0-r13.
+RUN apk add --no-cache 'busybox>=1.38.0-r13' 'busybox-binsh>=1.38.0-r13' 'ssl_client>=1.38.0-r13'
 USER node
 ENV HOST=0.0.0.0 PORT=3000 DATABASE_PATH=/data/walley.db DATA_DIR=/data
 EXPOSE 3000
