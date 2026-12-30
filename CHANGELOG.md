@@ -4,7 +4,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
-Nothing yet.
+### Security
+
+- The runtime image now requires busybox, busybox-binsh and ssl_client 1.38.0-r13 or higher (the pinned base ships 1.38.0-r9), which fixes CVE-2026-38755 (issue 304) and CVE-2026-124747 (issue 284). All three come from the same busybox source package, so they move together. This is image hygiene: the container runs node directly and never uses ash or busybox wget, the same severity class accepted on issue 236.
 
 ## [0.7.3] - 2026-12-30
 
