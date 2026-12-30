@@ -4,9 +4,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+Nothing yet.
+
+## [0.7.3] - 2026-12-30
+
 ### Security
 
 - The lockfile moves es-toolkit to 1.54.0 (issue 301), which fixes the high advisory GHSA-mc5p-3gj7-h877 (pulled in by @actual-app/core), and minimatch to 11.0.31, which fixes the moderate advisory GHSA-p9q2-3w37-w9wr. `npm audit fix` resolved both, so no `overrides` entry was needed and package.json is unchanged. The same run also moved the patch and minor versions of brace-expansion, @isaacs/nonrecursive-glob-match, cross-spawn and semver inside their existing ranges. glob stays at 14.0.7. There is one copy of each package.
+
+### Changed
+
+- Dependency updates, with no user-visible change expected. Runtime: nodemailer 11.4.1 (a major bump from 10.6.4; Walley's verification and already-registered mail is unchanged), fastify 5.12.10, @fastify/cookie 11.1.6, lucide-react 1.97.0 and radix-ui 1.10.1. Development: eslint 10.17.0, typescript-eslint 8.79.0, vite 8.4.6, @vitejs/plugin-react 6.4.0, tsx 4.23.18, jose 6.3.1, jsdom 31.3.0, globals 17.15.1, @types/node 26.6.12 and @types/react 19.3.4. The Node 26 Alpine base image digest and the github/codeql-action in CI are also newer.
+- Lint fixes for the stricter rules in typescript-eslint 8.79. No behaviour change.
 
 ## [0.7.2] - 2026-12-06
 
