@@ -21,7 +21,7 @@ export type TFunction<T> = (key: MessageKey<T>, params?: Params) => string;
 
 /** Returns the string at a dotted path, or undefined when the path does not end at a string. */
 export function lookup(messages: unknown, key: string): string | undefined {
-  let node: unknown = messages;
+  let node = messages;
   for (const part of key.split('.')) {
     if (typeof node !== 'object' || node === null || !Object.hasOwn(node, part)) return undefined;
     node = (node as Record<string, unknown>)[part];

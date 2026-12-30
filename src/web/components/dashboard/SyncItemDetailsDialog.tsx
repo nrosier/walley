@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { formatMoney } from '../../../lib/format-money';
 import type { BillingCycle } from '../../../lib/billing-cycle';
-import type { ActualItemDetails, SyncItemDetails, WallosItemDetails } from '../../../lib/sync-item-details';
+import type { SyncItemDetails } from '../../../lib/sync-item-details';
 import { useT, type Locale } from '@/i18n';
 import { ApiError } from '@/lib/api';
 import { fetchItemDetails } from '@/lib/sync-items.api';
@@ -71,7 +71,7 @@ export function SyncItemDetailsDialog({ open, onOpenChange, side, itemId, name, 
 
   const rowsOf = (details: SyncItemDetails): [string, string][] => {
     if (details.side === 'wallos') {
-      const d: WallosItemDetails = details;
+      const d = details;
       return [
         [t('wallos.price'), money(d.priceCents, d.currency)],
         [t('wallos.currency'), d.currency],
@@ -84,7 +84,7 @@ export function SyncItemDetailsDialog({ open, onOpenChange, side, itemId, name, 
         [t('wallos.autoRenew'), d.autoRenew ? t('yes') : t('no')],
       ];
     }
-    const d: ActualItemDetails = details;
+    const d = details;
     return [
       [t('actual.amount'), money(d.amountCents, d.currency)],
       [t('actual.currency'), d.currency],

@@ -6,7 +6,7 @@
  * Nothing here logs.
  */
 import type { CreateDeps } from '../integrations/create.js';
-import { wallosBaselineOf, type WallosBaseline } from './baseline.js';
+import { wallosBaselineOf } from './baseline.js';
 import { hashMatchFields } from './hash.js';
 import { readCurrentSides } from './sync-check.js';
 
@@ -40,7 +40,7 @@ export async function linkCreatedPair(
   let wallosHash: string | null = null;
   let actualHash: string | null = null;
   let anchor: string | null = null;
-  let baseline: WallosBaseline = wallosBaselineOf(undefined);
+  let baseline = wallosBaselineOf(undefined);
   try {
     const current = await readCurrentSides(deps, userId);
     const w = current.wallosSides.get(wallosId)?.fields ?? null;

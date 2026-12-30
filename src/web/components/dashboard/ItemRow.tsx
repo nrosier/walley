@@ -78,7 +78,7 @@ export function ItemRow(props: ItemRowProps) {
     if (created.current) {
       if (neighbour.current === null) return null;
       const next = document.querySelector<HTMLElement>(`[data-side="${side}"][data-row-id="${CSS.escape(neighbour.current)}"]:not([data-linked])`);
-      return next?.querySelector<HTMLElement>('[data-roving-item]:not([disabled])') ?? next ?? null;
+      return next?.querySelector<HTMLElement>('[data-roving-item]:not([disabled])') ?? next;
     }
     return createRef.current?.isConnected === true ? createRef.current : null;
   };

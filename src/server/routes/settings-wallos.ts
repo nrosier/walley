@@ -58,7 +58,7 @@ export const settingsWallosRoutes: FastifyPluginAsync<SettingsWallosOptions> = a
 
   app.put('/settings/wallos', async (request, reply) => {
     if (request.auth === null) return reply.code(401).send({ error: 'unauthenticated' });
-    const body: unknown = request.body;
+    const body = request.body;
     if (!isRecord(body)) return reply.code(400).send({ error: 'invalid_request' });
     const wallosUrl = validateWallosUrl(body['wallosUrl']);
     const rawKey = body['apiKey'];

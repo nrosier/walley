@@ -44,7 +44,7 @@ export function createNoticeStore(): NoticeStore {
   };
 }
 
-export const noticeStore: NoticeStore = createNoticeStore();
+export const noticeStore = createNoticeStore();
 
 export function useNotices(store: NoticeStore = noticeStore): readonly Notice[] {
   return useSyncExternalStore(store.subscribe, store.getNotices, store.getNotices);
