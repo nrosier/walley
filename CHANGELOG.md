@@ -4,7 +4,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
-Nothing yet.
+### Security
+
+- The lockfile moves es-toolkit to 1.54.0 (issue 301), which fixes the high advisory GHSA-mc5p-3gj7-h877 (pulled in by @actual-app/core), and minimatch to 11.0.31, which fixes the moderate advisory GHSA-p9q2-3w37-w9wr. `npm audit fix` resolved both, so no `overrides` entry was needed and package.json is unchanged. The same run also moved the patch and minor versions of brace-expansion, @isaacs/nonrecursive-glob-match, cross-spawn and semver inside their existing ranges. glob stays at 14.0.7. There is one copy of each package.
 
 ## [0.7.2] - 2026-12-06
 
