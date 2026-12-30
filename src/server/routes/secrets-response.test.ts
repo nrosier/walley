@@ -3,7 +3,7 @@ import { buildApp } from '../app.js';
 import { closeDatabase, openDatabase, type AppDatabase } from '../db/client.js';
 import { createUserRepo } from '../db/repo.js';
 import type { ActualApi } from '../integrations/actual/session.js';
-import { injectAs, makeClock, makeUser, signIn, type SignedIn, TEST_ORIGIN } from '../test/auth-helpers.js';
+import { injectAs, makeClock, makeUser, signIn, TEST_ORIGIN } from '../test/auth-helpers.js';
 
 // Fake secrets, easy to search for. None of them may appear in any settings or account response.
 const WALLOS_KEY = 'sekret-wallos-key-AAAA-1234567890';
@@ -50,7 +50,7 @@ function setup() {
   });
   open.push({ close: () => app.close(), db });
   const userId = makeUser(db);
-  const session: SignedIn = signIn({ db, clock }, userId);
+  const session = signIn({ db, clock }, userId);
   return { app, db, userId, session };
 }
 

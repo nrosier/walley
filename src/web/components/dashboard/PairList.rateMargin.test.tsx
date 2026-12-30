@@ -81,7 +81,7 @@ describe('Synced row rate-margin hint (#229)', () => {
 
   it('is absent without rateMargin and the toolbar keeps only the arrow hint', async () => {
     const withMargin = pair();
-    const plain: SyncLinked = Object.fromEntries(Object.entries(withMargin).filter(([k]) => k !== 'rateMargin')) as unknown as SyncLinked;
+    const plain = Object.fromEntries(Object.entries(withMargin).filter(([k]) => k !== 'rateMargin')) as unknown as SyncLinked;
     await mount('en', plain);
     expect(hintOf()).toBeNull();
     expect(toolbar('w-us').getAttribute('aria-describedby')).toBe('row-arrow-hint');

@@ -33,7 +33,7 @@ function createAnnouncerStore(): AnnouncerStore {
   };
 }
 
-export const announcerStore: AnnouncerStore = createAnnouncerStore();
+export const announcerStore = createAnnouncerStore();
 
 /** Announces the outcome of a successful action to screen readers (polite). */
 export function announce(text: string): void {

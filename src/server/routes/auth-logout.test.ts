@@ -1,4 +1,3 @@
-import type { FastifyInstance } from 'fastify';
 import { afterEach, describe, expect, it } from 'vitest';
 import { buildApp } from '../app.js';
 import { hashToken } from '../auth/sessions.js';
@@ -92,7 +91,7 @@ describe('POST /api/auth/logout', () => {
   });
 
   it('buildApp without auth has no logout route (401)', async () => {
-    const app: FastifyInstance = buildApp();
+    const app = buildApp();
     try {
       const res = await app.inject({ method: 'POST', url: '/api/auth/logout' });
       expect(res.statusCode).toBe(401);

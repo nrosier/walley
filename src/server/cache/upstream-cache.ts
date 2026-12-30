@@ -93,7 +93,7 @@ export function createUpstreamCache(options: UpstreamCacheOptions = {}): Upstrea
       opts?: { readonly refresh?: boolean },
     ): Promise<T> {
       if (opts?.refresh !== true) {
-        const hit: unknown = peek(userId, source);
+        const hit = peek(userId, source);
         if (hit !== undefined) return hit as T;
       }
       const readAt = generation(userId);

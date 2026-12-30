@@ -149,7 +149,7 @@ export const matchesRoutes: FastifyPluginAsync<MatchesRoutesOptions> = async (ap
     if (request.auth === null) {
       return reply.code(401).send({ error: 'unauthenticated' });
     }
-    const body: unknown = request.body;
+    const body = request.body;
     if (!isRecord(body) || !isId(body['wallosId']) || !isId(body['actualScheduleId'])) {
       return reply.code(400).send({ error: 'invalid_request' });
     }
@@ -204,7 +204,7 @@ export const matchesRoutes: FastifyPluginAsync<MatchesRoutesOptions> = async (ap
       return reply.code(401).send({ error: 'unauthenticated' });
     }
     const id = request.params.id;
-    const body: unknown = request.body;
+    const body = request.body;
     if (!isId(id) || !isRecord(body) || !isId(body['itemId'])) {
       return reply.code(400).send({ error: 'invalid_request' });
     }
@@ -276,7 +276,7 @@ export const matchesRoutes: FastifyPluginAsync<MatchesRoutesOptions> = async (ap
     if (request.auth === null) {
       return reply.code(401).send({ error: 'unauthenticated' });
     }
-    const body: unknown = request.body;
+    const body = request.body;
     if (!isRecord(body) || (body['side'] !== 'wallos' && body['side'] !== 'actual') || !isId(body['itemId'])) {
       return reply.code(400).send({ error: 'invalid_request' });
     }

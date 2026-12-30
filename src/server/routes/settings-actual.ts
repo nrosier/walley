@@ -95,7 +95,7 @@ export const settingsActualRoutes: FastifyPluginAsync<SettingsActualOptions> = a
 
   app.put('/settings/actual', async (request, reply) => {
     if (request.auth === null) return reply.code(401).send({ error: 'unauthenticated' });
-    const body: unknown = request.body;
+    const body = request.body;
     if (!isRecord(body)) return reply.code(400).send(INVALID);
     const actualUrl = validateServiceUrl(body['actualUrl']);
     if (actualUrl === null) return reply.code(400).send({ error: 'invalid_url' });
